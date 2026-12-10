@@ -1,47 +1,35 @@
+
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/health")
 def home():
-    return {
-        "message": "Health is good"
-    }
-
+    return {"message": "Health is good"}
 
 @app.get("/add")
 def addition(a: float, b: float):
-    return {
-        "operation": "Addition",
-        "result": a + b
-    }
-
+    return {"result": a + b}
 
 @app.get("/sub")
 def subtraction(a: float, b: float):
-    return {
-        "operation": "Subtraction",
-        "result": a - b
-    }
-
+    return {"result": a - b}
 
 @app.get("/mul")
 def multiplication(a: float, b: float):
-    return {
-        "operation": "Multiplication",
-        "result": a * b
-    }
-
+    return {"result": a * b}
 
 @app.get("/div")
 def division(a: float, b: float):
     if b == 0:
-        return {
-            "error": "Division by zero is not allowed"
-        }
+        return {"error": "Cannot divide by zero"}
 
-    return {
-        "operation": "Division",
-        "result": a / b
-    }
+    return {"result": a / b}
