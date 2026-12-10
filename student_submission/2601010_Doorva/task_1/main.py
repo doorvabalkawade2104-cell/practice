@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from db import get_connection
 app = FastAPI()
 
 app.add_middleware(
@@ -10,6 +10,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 @app.get("/health")
 def home():
@@ -33,3 +34,24 @@ def division(a: float, b: float):
         return {"error": "Cannot divide by zero"}
 
     return {"result": a / b}
+@app.post("/students")
+def insert_student(name: str, email: str, course: str):
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    query = """
+    INSERT INTO students (name, email, course)
+    VALUES (%s, %s, %s)
+    """
+
+    values = (name, email, course)
+
+    cursor.execute(query, values)
+
+    connection.commit()
+
+    cursor.close()
+    connection.close()
+
+    return {"message": "Student inserted successfully"}
